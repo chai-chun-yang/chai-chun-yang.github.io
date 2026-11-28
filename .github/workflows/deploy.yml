@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main        # 源码推送到 main 即触发构建发布
+      - master      # 同时监听 master（当前仓库 main 被保护，源码实际推送到 master）
   workflow_dispatch: # 允许在 Actions 页面手动触发
 
 permissions:
