@@ -3,19 +3,22 @@ name: Deploy Hexo to GitHub Pages
 on:
   push:
     branches:
-      - main        # 源码推送到 main 即触发构建发布
-      - master      # 同时监听 master（当前仓库 main 被保护，源码实际推送到 master）
+      - master      # 源码主分支（仓库 main 被保护，源码实际推送到 master）
+      - main
   workflow_dispatch: # 允许在 Actions 页面手动触发
 
+# GitHub Pages 官方 Actions 发布模式所需权限
 permissions:
-  contents: write   # 允许向 gh-pages 分支写入
+  contents: read
+  pages: write
+  id-token: write
 
 concurrency:
   group: pages
   cancel-in-progress: true
 
 jobs:
-  build-and-deploy:
+  build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -33,10 +36,21 @@ jobs:
       - name: Generate static files
         run: npx hexo clean && npx hexo generate
 
-      - name: Deploy to gh-pages branch
-        uses: peaceiris/actions-gh-pages@v4
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
         with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./public
-          # 保留 CNAME 文件，避免绑定自定义域名后被覆盖（暂未用域名可忽略）
-          keep_files: true
+          path: ./public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
