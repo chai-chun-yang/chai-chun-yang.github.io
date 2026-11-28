@@ -102,3 +102,23 @@ theme: next
 ## Docs: https://hexo.io/docs/one-command-deployment
 deploy:
   type: ''
+
+# 字数统计 / 阅读时长（插件：hexo-word-counter，NexT 官方推荐）
+symbols_count_time:
+  symbols: true
+  time: true
+  total_symbols: true
+  total_time: true
+  exclude_codeblock: false
+  wpm: 300        # 中文为主推荐 300；中英混排可用 275
+  suffix: "mins."
+
+# SEO：站点地图 & RSS（插件：hexo-generator-sitemap / hexo-generator-feed）
+sitemap:
+  path: sitemap.xml
+  tags: true
+  categories: true
+feed:
+  type: atom
+  path: atom.xml
+  limit: 20
