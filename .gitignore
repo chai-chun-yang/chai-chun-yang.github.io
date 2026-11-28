@@ -6,3 +6,6 @@ node_modules/
 public/
 .deploy*/
 _multiconfig.yml
+# 个人隐私文件，不要提交到公开仓库
+简历.pdf
+*.pdf

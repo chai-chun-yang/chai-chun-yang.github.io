@@ -3,11 +3,11 @@
 ## Source: https://github.com/hexojs/hexo/
 
 # Site
-title: 我的博客
-subtitle: '记录学习与生活'
-description: '一个基于 Hexo + NexT 搭建的个人博客'
-keywords:
-author: 博主
+title: 柴春阳的博客
+subtitle: 'C++ / Qt 开发 · 算法竞赛'
+description: '浙江理工大学计算机科学与技术专业本科在读。专注 C++ 与 Qt 桌面开发，ICPC 全国邀请赛金牌。'
+keywords: C++, Qt, 算法竞赛, ICPC, 数据结构, 浙江理工大学
+author: 柴春阳
 language: zh-CN
 timezone: ''
 
